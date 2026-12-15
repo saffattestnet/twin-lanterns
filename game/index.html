@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>The Twin Lanterns</h1>
+        <p>Spot every difference between the twin pictures</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hud-box"><label>Level</label><strong id="hud-level">1 / 6</strong></div>
+      <div class="hud-box accent"><label>Remaining</label><strong id="hud-remaining">7</strong></div>
+      <div class="hud-box"><label>Time</label><strong id="hud-time">3:00</strong></div>
+      <div class="hud-box"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="hud-box"><label>Streak</label><strong id="hud-streak">×1</strong></div>
+    </div>
+  </header>
+
+  <section id="level-strip" aria-label="Choose a level"></section>
+
+  <section id="board">
+    <figure class="panel">
+      <figcaption><span class="dot original"></span> Original <span class="panel-name" id="name-left"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-left" width="600" height="450"></canvas></div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>VS</span></div>
+    <figure class="panel">
+      <figcaption><span class="dot twin"></span> Twin <span class="panel-name" id="name-right"></span></figcaption>
+      <div class="canvas-wrap"><canvas id="canvas-right" width="600" height="450"></canvas></div>
+    </figure>
+  </section>
+
+  <section id="bottombar">
+    <div id="progress-wrap">
+      <div id="progress-label">Found <strong id="found-count">0</strong> of <strong id="found-total">7</strong></div>
+      <div id="progress-dots" aria-hidden="true"></div>
+      <div id="message" role="status">Click a difference on either picture.</div>
+    </div>
+    <div class="controls">
+      <button id="btn-hint" type="button">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-zoom" type="button" aria-pressed="false">🔍 Magnifier</button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound</button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+    </div>
+  </section>
+
+  <footer>Click either picture to mark a difference · Wrong clicks cost 5 seconds · Keys: <b>H</b> hint, <b>M</b> magnifier, arrows + <b>Enter</b> to mark</footer>
+
+  <div id="overlay" hidden>
+    <div class="card">
+      <div class="card-lanterns" aria-hidden="true">🏮🏮</div>
+      <h2 id="overlay-title">Level complete!</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <div class="card-buttons">
+        <button id="btn-next" type="button" class="primary">Next level →</button>
+        <button id="btn-replay" type="button">Replay level</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
